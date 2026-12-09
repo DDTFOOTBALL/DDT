@@ -123,6 +123,21 @@
 
         <main class="max-w-5xl mx-auto p-4 space-y-6">
             <!-- ==================== 1. KADRO & SAHA SEKMESİ ==================== -->
+            <section id="tab-squad" class="space-y-4">
+                <div class="rounded-3xl bg-stadium-900 border border-slate-800 p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-black text-white">İlk 11 Saha Dizilişi</h3>
+                            <p class="text-[11px] text-slate-400">Değiştirmek için oyuncuya dokun, yer değiştirmek için sürükle-bırak.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="formation-select" onchange="changeFormation(this.value)" class="rounded-xl bg-stadium-950 border border-slate-700 px-3 py-1.5 text-xs font-bold text-white focus:border-gold-500 focus:outline-none"></select>
+                            <button type="button" onclick="autoSelectBest11()" class="rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/40 px-3 py-1.5 text-xs font-black text-gold-400 transition">
+                                En İyi 11
+                            </button>
+                        </div>
+                    </div>
+
                     <div id="pitch-board" class="pitch-bg relative overflow-hidden rounded-2xl p-4 sm:p-6 min-h-[360px] flex flex-col justify-between gap-4 shadow-inner"></div>
 
                     <div id="swap-helper-box" class="hidden rounded-2xl bg-stadium-950 border border-gold-500/40 p-4 space-y-3">
@@ -2332,6 +2347,42 @@
             renderFixturesAndCalendar();
             renderStandings();
             renderEuropeanCups();
+        }
+
+        function openUpdateModal() {
+            const m = document.getElementById('update-modal');
+            if (m) m.classList.remove('hidden');
+        }
+
+        function closeUpdateModal() {
+            const m = document.getElementById('update-modal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function broadcastAndSyncUpdate() {
+            if (!gameState) return;
+            gameState.version = APP_VERSION;
+            saveRoomState();
+            closeUpdateModal();
+            refreshAllUI();
+            showToast(`Sürüm ${APP_VERSION} aktif odaya eş zamanlı uygulandı!`);
+        }
+
+        function renderEuropeanCups() {
+            const el = document.getElementById('euro-cups-container');
+            if (!el || !gameState) return;
+            const ucl = ['gs', 'fb'].map(id => gameState.clubs[id]).filter(Boolean);
+            const uel = ['bjk', 'ts', 'bsk'].map(id => gameState.clubs[id]).filter(Boolean);
+            el.innerHTML = `
+                <div class="rounded-3xl bg-stadium-900 border border-slate-800 p-4 space-y-2">
+                    <div class="text-xs font-black text-sky-400">🏆 UEFA Şampiyonlar Ligi Temsilcileri</div>
+                    <div class="text-xs text-slate-300 font-bold">${ucl.map(c => `${c.name} (Güç: ${getTeamPower(c).toFixed(1)})`).join(' • ')}</div>
+                </div>
+                <div class="rounded-3xl bg-stadium-900 border border-slate-800 p-4 space-y-2">
+                    <div class="text-xs font-black text-amber-400">🌍 UEFA Avrupa & Konferans Ligi Temsilcileri</div>
+                    <div class="text-xs text-slate-300 font-bold">${uel.map(c => `${c.name} (Güç: ${getTeamPower(c).toFixed(1)})`).join(' • ')}</div>
+                </div>
+            `;
         }
 
         setInterval(() => {
