@@ -3014,18 +3014,47 @@
             }
         }
 
+        function appendLive2DEvent(minute, htmlText, colorClass = 'text-slate-300') {
+            const feed = document.getElementById('l2d-events-feed');
+            if (!feed) return;
+            const row = document.createElement('div');
+            row.className = colorClass;
+            row.innerHTML = `<span class="font-black text-slate-400 mr-1">${minute}'</span> ${htmlText}`;
+            feed.prepend(row);
+        }
+
+        function changeLiveTackling(val) {
+            const club = getActiveClub();
+            if (club) {
+                club.tactics.tackling = val;
+            }
+            if (live2DState) {
+                appendLive2DEvent(live2DState.minute, `Taktik Değişikliği: Mücadele sertliği <strong>${val}</strong> olarak güncellendi.`, 'text-sky-400');
+            }
+        }
+
         function finalizeLive2DMatch() {
             if (!live2DState) return;
             clearInterval(live2DState.timer);
-            const { matchRef, homeClub, awayClub, hg, ag } = live2DState;
+            const { matchRef, homeClub, awayClub, hg, ag, otherLiveMatches } = live2DState;
             appendLive2DEvent(90, `MAÇ SONUCU: <strong>${homeClub.name} ${hg} - ${ag} ${awayClub.name}</strong>`, 'text-emerald-400 font-black');
 
             const res = simulateSingleMatch(homeClub, awayClub, { hg, ag });
             matchRef.hg = res.hg;
             matchRef.ag = res.ag;
 
+            if (otherLiveMatches) {
+                otherLiveMatches.forEach(om => {
+                    const oRes = simulateSingleMatch(om.homeClub, om.awayClub, { hg: om.hg, ag: om.ag });
+                    om.matchRef.hg = oRes.hg;
+                    om.matchRef.ag = oRes.ag;
+                });
+            }
+
             live2DState = null;
-            playCurrentWeek(false);
+            document.getElementById('live-2d-arena').classList.add('hidden');
+            playCurrentWeek(false, true);
+            showToast(`Maç tamamlandı (<strong>${homeClub.name} ${hg} - ${ag} ${awayClub.name}</strong>)! Güncel puan tablosuna yönlendirildin.`, 'success');
         }
 
         function drawLive2DCanvas() {
@@ -3156,6 +3185,40 @@
 
                 // 5. Satılık listesindeki oyuncuların pazarda satılması
                 club.players = club.players.filter(p => {
+                    if (p.forSale && Math.random() < 0.35) {
+                        club.budget = Number((club.budget + p.value).toFixed(2));
+                        club.startingXI = club.startingXI.filter(id => id !== p.id);
+                        return false;
+                    }
+                    return true;
+                });
+
+                if (club.startingXI.length < 11) {
+                    club.startingXI = computeBestXIIds(club.players, club.tactics.formation);
+                }
+
+                // 6. 14 Nisan Türkiye Regen Günü (28. Hafta)
+                if (weekNum === 28) {
+                    const facBonus = (club.staff.facility || 1) * 2;
+                    const freshRegen = generateU18AcademySquad(club.id)[0];
+                    freshRegen.age = 15;
+                    freshRegen.ovr = Math.min(72, freshRegen.ovr + Math.floor(facBonus / 2));
+                    freshRegen.pot = Math.min(95, freshRegen.pot + Math.floor(facBonus / 2));
+                    if (club.u18Squad.length >= 10) club.u18Squad.pop();
+                    club.u18Squad.unshift(freshRegen);
+                }
+            });
+
+            // 7. Uluslararası Kıta Gözlemcisi Raporu
+            if (gameState.scoutMission && gameState.scoutMission.weeksLeft > 0) {
+                gameState.scoutMission.weeksLeft -= 1;
+                if (gameState.scoutMission.weeksLeft === 0) {
+                    gameState.scoutReports = generateScoutDiscoveries(gameState.scoutMission.continent);
+                    showToast(`Kıta Gözlemcisi <strong>${gameState.scoutMission.continent}</strong> keşfini tamamladı! Transfer sekmesinden raporu incele.`, 'success');
+                }
+            }
+        }
+
         function playCurrentWeek(silent = false, redirectStandings = true) {
             if (gameState.week > 34) return;
             const w = gameState.week;
@@ -3198,48 +3261,6 @@
                 if (redirectStandings) {
                     switchTab('standings');
                 }
-            }
-        }
-
-        function playCurrentWeek(silent = false) {
-            if (gameState.week > 34) return;
-            const w = gameState.week;
-            const matches = gameState.schedule[w - 1] || [];
-            matches.forEach(m => {
-                if (m.hg === null) {
-                    const h = gameState.clubs[m.home];
-                    const a = gameState.clubs[m.away];
-                    if (h && a) {
-                        const res = simulateSingleMatch(h, a);
-                        m.hg = res.hg;
-                        m.ag = res.ag;
-                    }
-                }
-            });
-
-            // O haftadaki Avrupa Kupası maçları (Bilet 10 bile olsa stat %100 full!)
-            gameState.europeTies.forEach(tie => {
-                if (tie.week === w && !tie.played) {
-                    const c = gameState.clubs[tie.clubId];
-                    const g1 = Math.floor(Math.random() * 4);
-                    const g2 = Math.floor(Math.random() * 3);
-                    tie.played = true;
-                    tie.score = `${g1} - ${g2}`;
-                    if (c) {
-                        const fullEuroGate = Number(((c.capacity * c.ticketPrice * 1.1) / 1000000).toFixed(2));
-                        c.budget = Number((c.budget + fullEuroGate + 2.5).toFixed(2));
-                        if (!silent && c.id === getActiveClub().id) {
-                            showToast(`Avrupa Gecesi! Stat %100 full çekti (+${(fullEuroGate + 2.5).toFixed(1)} M€ Gişe & UEFA Primi)!`, 'success');
-                        }
-                    }
-                }
-            });
-
-            processWeeklyClubProgression(w);
-            gameState.week += 1;
-            if (!silent) {
-                saveRoomToLocal();
-                refreshAllUI();
             }
         }
 
