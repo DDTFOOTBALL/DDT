@@ -760,8 +760,8 @@
 
     <script>
         // ==================== SABİTLER & CİHAZ KİMLİĞİ ====================
-        const APP_VERSION = 'v2.5';
-        const DB_SCHEMA_VERSION = '2026_27_v3';
+        const APP_VERSION = 'v2.6';
+        const DB_SCHEMA_VERSION = '2026_27_custom18_v1';
         const DEVICE_CLIENT_ID = (() => {
             try {
                 let cid = localStorage.getItem('ddt_device_client_id');
@@ -775,204 +775,218 @@
             }
         })();
 
-        // ==================== 18 TRENDYOL SÜPER LİG KULÜBÜ (2026-27 GÜNCEL KADROLAR) ====================
+        // ==================== 18 TRENDYOL SÜPER LİG KULÜBÜ (GÜNCEL ÖZEL KADROLAR) ====================
         const SUPER_LIG_2026_DB = [
             {
-                id: 'gs', name: 'Galatasaray', short: 'GS', stadium: 'RAMS Park', color: '#a90432', color2: '#fdb912', budget: 48.0, europe: 'Şampiyonlar Ligi',
+                id: 'aln', name: 'Alanyaspor', short: 'ALN', stadium: 'GAİN Park Stadyumu', color: '#f37021', color2: '#00843d', budget: 18.0, europe: null,
                 players: [
-                    ['Fernando Muslera', 'KL', 82, 82, 39], ['Günay Güvenç', 'KL', 76, 76, 34], ['Jankat Yılmaz', 'KL', 70, 78, 21],
-                    ['Davinson Sánchez', 'STP', 84, 85, 29], ['Abdülkerim Bardakcı', 'STP', 81, 81, 31], ['Victor Nelsson', 'STP', 80, 82, 27],
-                    ['Metehan Baltacı', 'STP', 74, 81, 23], ['Ismail Jakobs', 'SLB', 79, 82, 26], ['Kazımcan Karataş', 'SLB', 74, 80, 23],
-                    ['Kaan Ayhan', 'SĞB', 78, 78, 31], ['Elias Jelert', 'SĞB', 77, 83, 22], ['Lucas Torreira', 'MDO', 84, 85, 30],
-                    ['Gabriel Sara', 'MO', 83, 86, 26], ['Berkan Kutlu', 'MO', 76, 77, 28], ['Kerem Demirbay', 'MO', 78, 78, 32],
-                    ['Dries Mertens', 'MOO', 81, 81, 38], ['Yunus Akgün', 'SĞK', 80, 84, 25], ['Barış Alper Yılmaz', 'SĞK', 82, 86, 25],
-                    ['Roland Sallai', 'SLK', 80, 81, 28], ['Yusuf Demir', 'MOO', 74, 82, 22], ['Victor Osimhen', 'SNT', 88, 90, 27],
-                    ['Mauro Icardi', 'SNT', 85, 85, 33], ['Michy Batshuayi', 'SNT', 80, 80, 32]
+                    ['M. Bayram', 'KL', 75, 79, 25], ['Paulo Victor', 'KL', 76, 76, 33],
+                    ['F. Aksoy', 'STP', 74, 75, 29], ['F. Aliti', 'STP', 75, 75, 32], ['E. Karataş', 'STP', 73, 79, 22], ['Nuno Lima', 'STP', 76, 80, 25], ['B. Özyurt', 'SLB', 73, 78, 23],
+                    ['S. Kigbafory', 'MDO', 74, 78, 25], ['İ. Çelik', 'MO', 75, 79, 24], ['E. Demir', 'MOO', 74, 81, 22], ['B. Gezek', 'MO', 74, 81, 22], ['Hadërgjonaj', 'SĞB', 76, 76, 31],
+                    ['I. Hagi', 'MOO', 79, 81, 27], ['E. Keskin', 'MO', 72, 79, 21], ['Maestro', 'MDO', 76, 82, 23], ['Makouta', 'MO', 76, 77, 28], ['Y. Özdemir', 'SLB', 75, 80, 25], ['Ruan', 'SĞB', 75, 78, 26],
+                    ['Hwang Ui-Jo', 'SNT', 77, 77, 33], ['İ. Kaya', 'SNT', 73, 79, 23], ['O. Ben Ali', 'SĞK', 74, 79, 24], ['Iván Cédric', 'SNT', 76, 81, 24], ['Ş. Dik', 'SLK', 72, 79, 21],
+                    ['M. Elia', 'SLK', 77, 77, 29], ['Paolo Fernandes', 'SĞK', 76, 78, 27], ['A. Usluoğlu', 'SNT', 72, 80, 20]
                 ]
             },
             {
-                id: 'fb', name: 'Fenerbahçe', short: 'FB', stadium: 'Ülker Stadyumu', color: '#002d72', color2: '#ffed00', budget: 46.0, europe: 'Şampiyonlar Ligi',
+                id: 'amd', name: 'Amed Sportif Faaliyetler', short: 'AMD', stadium: 'Diyarbakır Stadyumu', color: '#00843d', color2: '#d71920', budget: 19.5, europe: null,
                 players: [
-                    ['Dominik Livaković', 'KL', 83, 84, 31], ['İrfan Can Eğribayat', 'KL', 77, 79, 27], ['Ertuğrul Çetin', 'KL', 71, 78, 22],
-                    ['Alexander Djiku', 'STP', 81, 82, 31], ['Çağlar Söyüncü', 'STP', 81, 82, 29], ['Rodrigo Becão', 'STP', 80, 81, 30],
-                    ['Jayden Oosterwolde', 'SLB', 80, 85, 24], ['Levent Mercan', 'SLB', 75, 79, 25], ['Bright Osayi-Samuel', 'SĞB', 80, 81, 28],
-                    ['Mert Müldür', 'SĞB', 78, 80, 26], ['Sofyan Amrabat', 'MDO', 82, 83, 29], ['İsmail Yüksek', 'MDO', 80, 83, 27],
-                    ['Fred', 'MO', 84, 84, 33], ['Sebastian Szymański', 'MOO', 82, 85, 26], ['Mert Hakan Yandaş', 'MO', 76, 76, 31],
-                    ['İrfan Can Kahveci', 'SĞK', 82, 82, 30], ['Dušan Tadić', 'SLK', 83, 83, 37], ['Allan Saint-Maximin', 'SLK', 82, 83, 29],
-                    ['Oğuz Aydın', 'SĞK', 78, 83, 25], ['Youssef En-Nesyri', 'SNT', 83, 84, 28], ['Edin Džeko', 'SNT', 82, 82, 39],
-                    ['Cenk Tosun', 'SNT', 76, 76, 34]
+                    ['B. Bozan', 'KL', 74, 78, 25], ['Y. Girişen', 'KL', 71, 77, 22], ['A. Lafont', 'KL', 81, 83, 27], ['V. Sapan', 'KL', 73, 74, 30],
+                    ['M. Acer', 'STP', 73, 73, 33], ['D. Bates', 'STP', 75, 76, 29], ['A. Bülbül', 'SĞB', 73, 76, 26], ['A. Cissé', 'STP', 75, 76, 30], ['L. Dellova', 'STP', 76, 79, 27],
+                    ['K. Demirtaş', 'STP', 74, 76, 28], ['U. Meras', 'SLB', 74, 74, 30], ['M. Yeşil', 'STP', 73, 75, 28], ['E. Krasniqi', 'SLB', 75, 78, 27],
+                    ['G. Gül', 'MDO', 75, 77, 27], ['B. Gün', 'MO', 72, 78, 22], ['R. Lutin', 'MO', 75, 79, 26], ['R. Raveloson', 'MDO', 77, 78, 29], ['D. Sabia', 'MO', 73, 78, 24],
+                    ['F. Soyalp', 'MOO', 74, 74, 31], ['C. Üstündağ', 'MO', 74, 78, 26], ['S. Ballet', 'SĞK', 76, 80, 25], ['M. Khalil', 'SLK', 74, 78, 25], ['B. Kızıldemir', 'MOO', 72, 81, 20],
+                    ['Dilhan Demir', 'SNT', 72, 79, 22], ['M. Diagne', 'SNT', 76, 76, 34], ['I. Duyu', 'SNT', 71, 78, 21], ['G. Orban', 'SNT', 79, 85, 23], ['Y. Sor', 'SĞK', 77, 81, 25]
                 ]
             },
             {
-                id: 'bjk', name: 'Beşiktaş', short: 'BJK', stadium: 'Tüpraş Stadyumu', color: '#111111', color2: '#ffffff', budget: 36.0, europe: 'Avrupa Ligi',
+                id: 'ibfk', name: 'Başakşehir', short: 'BFK', stadium: 'Fatih Terim Stadı', color: '#f37021', color2: '#1b2a4a', budget: 26.0, europe: 'Konferans Ligi',
                 players: [
-                    ['Mert Günok', 'KL', 81, 81, 37], ['Ersin Destanoğlu', 'KL', 76, 80, 25], ['Emre Bilgin', 'KL', 71, 78, 22],
-                    ['Gabriel Paulista', 'STP', 80, 80, 35], ['Felix Uduokhai', 'STP', 80, 82, 28], ['Emirhan Topçu', 'STP', 77, 82, 25],
-                    ['Tayyip Talha Sanuç', 'STP', 75, 79, 26], ['Arthur Masuaku', 'SLB', 78, 78, 32], ['Jonas Svensson', 'SĞB', 77, 77, 33],
-                    ['Onur Bulut', 'SĞB', 74, 74, 31], ['Al-Musrati', 'MDO', 80, 81, 29], ['Gedson Fernandes', 'MO', 82, 84, 27],
-                    ['Salih Uçan', 'MO', 76, 76, 32], ['Cher Ndour', 'MO', 76, 84, 21], ['Rafa Silva', 'MOO', 84, 84, 32],
-                    ['Ernest Muçi', 'MOO', 79, 84, 24], ['Milot Rashica', 'SĞK', 79, 80, 29], ['João Mário', 'SLK', 79, 79, 33],
-                    ['Semih Kılıçsoy', 'SNT', 79, 88, 20], ['Ciro Immobile', 'SNT', 83, 83, 36], ['Mustafa Hekimoğlu', 'SNT', 72, 84, 18]
+                    ['Volkan Babacan', 'KL', 74, 74, 37], ['D. Dilmen', 'KL', 73, 81, 21], ['Muhammed Şengezer', 'KL', 78, 80, 29],
+                    ['O. Ba', 'STP', 77, 78, 30], ['E. Bayram', 'STP', 76, 83, 23], ['O. Bulut', 'SĞB', 75, 75, 32], ['Hamza Güreler', 'STP', 74, 83, 20], ['M. Karbownik', 'SLB', 76, 80, 25],
+                    ['S. Kharebashvili', 'SLB', 73, 83, 18], ['C. Operi', 'SLB', 77, 78, 29], ['J. Opoku', 'STP', 77, 79, 27],
+                    ['Ö. Şahiner', 'SĞB', 74, 74, 34], ['O. Ergün', 'MDO', 74, 74, 33], ['U. Güneş', 'MO', 76, 79, 26], ['Kałuziński', 'MDO', 77, 83, 23], ['Kemen', 'MO', 77, 78, 29],
+                    ['B. Özcan', 'MOO', 77, 78, 28], ['Brnić', 'SLK', 76, 80, 24], ['Fayzullaev', 'MOO', 79, 86, 22], ['Shomurodov', 'SNT', 78, 78, 30], ['Skov Olsen', 'SĞK', 81, 83, 26], ['Višća', 'SĞK', 79, 79, 36],
+                    ['U. Bozok', 'SNT', 76, 76, 29], ['Y. Sarı', 'SĞK', 78, 80, 27], ['D. Selke', 'SNT', 78, 78, 31], ['B. Yıldırım', 'SNT', 76, 83, 23]
                 ]
             },
             {
-                id: 'ts', name: 'Trabzonspor', short: 'TS', stadium: 'Papara Park', color: '#800020', color2: '#3bb9ff', budget: 28.0, europe: 'Konferans Ligi',
+                id: 'bjk', name: 'Beşiktaş', short: 'BJK', stadium: 'Tüpraş Stadyumu', color: '#111111', color2: '#ffffff', budget: 44.0, europe: 'Avrupa Ligi',
                 players: [
-                    ['Uğurcan Çakır', 'KL', 82, 83, 29], ['Muhammet Taha Tepe', 'KL', 72, 76, 25], ['Stefan Savić', 'STP', 80, 80, 35],
-                    ['Arseniy Batagov', 'STP', 76, 82, 23], ['Serdar Saatçı', 'STP', 75, 81, 23], ['Hüseyin Türkmen', 'STP', 73, 74, 28],
-                    ['Eren Elmalı', 'SLB', 77, 80, 25], ['Borna Barišić', 'SLB', 76, 76, 33], ['Pedro Malheiro', 'SĞB', 77, 82, 25],
-                    ['Okay Yokuşlu', 'MDO', 78, 78, 31], ['Batista Mendy', 'MDO', 79, 83, 26], ['John Lundstram', 'MO', 77, 77, 32],
-                    ['Ozan Tufan', 'MO', 76, 76, 30], ['Muhammed Cham', 'MOO', 78, 83, 25], ['Edin Višća', 'SĞK', 80, 80, 36],
-                    ['Anthony Nwakaeme', 'SLK', 78, 78, 36], ['Denis Drăguș', 'SLK', 78, 81, 26], ['Cihan Çanak', 'SĞK', 74, 83, 21],
-                    ['Simon Banza', 'SNT', 81, 82, 29], ['Enis Destan', 'SNT', 75, 81, 23], ['Poyraz Yıldırım', 'SNT', 70, 80, 21]
+                    ['Doğan Alemdar', 'KL', 78, 84, 23], ['Alexander Nübel', 'KL', 83, 84, 29], ['Emir Yaşar', 'KL', 71, 80, 20],
+                    ['Agbadou', 'STP', 81, 83, 28], ['Ü. Akdağ', 'STP', 75, 81, 22], ['Taylan Bulut', 'SĞB', 76, 85, 20], ['Tiago Djaló', 'STP', 80, 83, 26], ['Murillo', 'SĞB', 79, 80, 30],
+                    ['Ouattara', 'SLB', 78, 82, 24], ['Y. Özcan', 'STP', 77, 86, 20], ['Emirhan Topçu', 'STP', 78, 82, 25], ['Rıdvan Yılmaz', 'SLB', 78, 81, 25], ['A. Yortac', 'STP', 72, 80, 19],
+                    ['K. Yılmaz', 'MDO', 77, 81, 25], ['Orkun Kökçü', 'MO', 84, 86, 25], ['Miretti', 'MO', 79, 85, 22], ['Ndidi', 'MDO', 81, 81, 29], ['Olaitan', 'MOO', 77, 83, 23],
+                    ['Salih Özcan', 'MDO', 79, 80, 28], ['Černý', 'SĞK', 80, 80, 28], ['Rashica', 'SĞK', 79, 80, 29], ['Trossard', 'SLK', 84, 84, 31],
+                    ['Sami Bircan Ahmet', 'SNT', 72, 81, 19], ['I. Fakili', 'SLK', 73, 80, 20], ['M. Hekimoğlu', 'SNT', 75, 86, 19], ['Semih Kılıçsoy', 'SNT', 80, 88, 20],
+                    ['Oh Hyeon-Gyu', 'SNT', 78, 83, 25], ['A. Pagda', 'SNT', 72, 80, 19], ['E. Poku', 'SLK', 77, 84, 22], ['O. Sevim', 'SĞK', 72, 80, 19], ['Dušan Vlahović', 'SNT', 86, 88, 26]
                 ]
             },
             {
-                id: 'ibfk', name: 'RAMS Başakşehir', short: 'BFK', stadium: 'Fatih Terim Stadı', color: '#f37021', color2: '#1b2a4a', budget: 22.0, europe: 'Konferans Ligi',
+                id: 'cor', name: 'Çorum FK', short: 'ÇRM', stadium: 'Çorum Şehir Stadyumu', color: '#d71920', color2: '#111111', budget: 21.0, europe: null,
                 players: [
-                    ['Muhammed Şengezer', 'KL', 77, 79, 29], ['Volkan Babacan', 'KL', 74, 74, 37], ['Léo Duarte', 'STP', 77, 78, 29],
-                    ['Jerome Opoku', 'STP', 76, 79, 27], ['Hamza Güreler', 'STP', 72, 81, 19], ['Lucas Lima', 'SLB', 75, 75, 34],
-                    ['Ömer Ali Şahiner', 'SĞB', 74, 74, 34], ['Berat Özdemir', 'MDO', 77, 79, 27], ['Onur Ergün', 'MDO', 74, 74, 33],
-                    ['Olivier Kemen', 'MO', 76, 78, 29], ['Miguel Crespo', 'MO', 77, 78, 29], ['Dimitris Pelkas', 'MOO', 77, 77, 32],
-                    ['Berkay Özcan', 'MOO', 76, 78, 28], ['Serdar Gürler', 'SĞK', 75, 75, 34], ['Davidson', 'SLK', 76, 76, 35],
-                    ['Yusuf Sarı', 'SĞK', 77, 80, 27], ['Krzysztof Piątek', 'SNT', 80, 80, 30], ['João Figueiredo', 'SNT', 76, 77, 29],
-                    ['Philippe Keny', 'SNT', 74, 77, 26]
+                    ['Erentürk', 'KL', 74, 75, 31], ['Marcos Felipe', 'KL', 78, 79, 30],
+                    ['Penetra', 'STP', 77, 82, 24], ['Borza', 'SLB', 76, 84, 20], ['H. Bulut', 'SĞB', 73, 76, 26], ['Saatçı', 'STP', 76, 82, 23], ['Sazdağı', 'SĞB', 75, 75, 31],
+                    ['Şengül', 'STP', 73, 78, 23], ['Sertel', 'SLB', 74, 76, 26], ['Smolčić', 'STP', 76, 79, 25], ['Çağlar Söyüncü', 'STP', 81, 82, 30],
+                    ['Akkaynak', 'MO', 74, 76, 27], ['Diomandé', 'MDO', 77, 83, 22], ['Fredy', 'MO', 75, 75, 36], ['Gürpüz', 'MOO', 74, 82, 22], ['Ildız', 'MO', 74, 74, 29],
+                    ['Karlsbakk', 'MOO', 75, 81, 22], ['B. Özdemir', 'MDO', 77, 79, 28], ['Ramadani', 'MDO', 77, 78, 29], ['Kyziridis', 'SLK', 75, 78, 25], ['Cengiz Ünder', 'SĞK', 79, 80, 28],
+                    ['Mahmić', 'SNT', 74, 79, 23], ['Gürlük', 'SLK', 75, 81, 22], ['Moukoko', 'SNT', 79, 87, 21], ['Ramírez', 'SNT', 76, 77, 29], ['Thiam', 'SNT', 77, 77, 33]
                 ]
             },
             {
-                id: 'sam', name: 'Samsunspor', short: 'SAM', stadium: '19 Mayıs Stadyumu', color: '#d71920', color2: '#ffffff', budget: 18.0, europe: null,
+                id: 'erz', name: 'Erzurumspor FK', short: 'ERZ', stadium: 'Kazım Karabekir Stadı', color: '#0057b8', color2: '#ffffff', budget: 16.5, europe: null,
                 players: [
-                    ['Okan Kocuk', 'KL', 76, 78, 30], ['Halil Yeral', 'KL', 70, 74, 26], ['Rick van Drongelen', 'STP', 76, 78, 27],
-                    ['Lubomír Šatka', 'STP', 75, 76, 30], ['Yunus Emre Çift', 'STP', 73, 79, 22], ['Marc Bola', 'SLB', 75, 77, 28],
-                    ['Zeki Yavru', 'SĞB', 73, 73, 34], ['Youssef Aït Bennasser', 'MDO', 76, 77, 29], ['Celil Yüksel', 'MO', 74, 76, 28],
-                    ['Olivier Ntcham', 'MOO', 77, 78, 30], ['Carlo Holse', 'MOO', 76, 79, 26], ['Emre Kılınç', 'SLK', 76, 76, 31],
-                    ['Kingsley Schindler', 'SĞK', 75, 75, 32], ['Arbnor Muja', 'SĞK', 75, 78, 27], ['Marius Mouandilmadji', 'SNT', 77, 79, 28],
-                    ['Landry Dimata', 'SNT', 75, 76, 28], ['Ercan Kara', 'SNT', 74, 75, 30]
+                    ['Anapa', 'KL', 71, 78, 21], ['Orbanić', 'KL', 75, 78, 26], ['Taşkıran', 'KL', 74, 74, 36],
+                    ['Bayrak', 'SĞB', 74, 77, 27], ['Ebosele', 'SĞB', 77, 82, 23], ['Gerxhaliu', 'STP', 74, 78, 24], ['Giorbelidze', 'SLB', 74, 75, 30], ['Igit', 'STP', 72, 78, 22],
+                    ['Ömer Kara', 'SLB', 72, 77, 23], ['Kırtay', 'STP', 73, 77, 24], ['Mujakić', 'STP', 76, 78, 28], ['Ovacıklı', 'SĞB', 73, 73, 36], ['Rençber', 'SLB', 72, 78, 21], ['Yumlu', 'STP', 73, 73, 38],
+                    ['Acar', 'MO', 73, 76, 27], ['Agyekum', 'MDO', 75, 81, 22], ['Akgün', 'MO', 73, 77, 24], ['Baiye', 'MDO', 75, 78, 25], ['Owusu', 'MO', 74, 77, 26], ['Rodríguez', 'MOO', 76, 78, 28],
+                    ['Axundzadə', 'SNT', 74, 81, 22], ['Miguel Cardoso', 'SLK', 76, 76, 31], ['Diabaté', 'SĞK', 75, 78, 26], ['Fettahoğlu', 'SĞK', 73, 78, 24], ['Kerk', 'SĞK', 76, 76, 30], ['Tozlu', 'SNT', 74, 74, 35]
                 ]
             },
             {
-                id: 'goz', name: 'Göztepe', short: 'GÖZ', stadium: 'Gürsel Aksel Stadı', color: '#ffcc00', color2: '#e30613', budget: 19.0, europe: null,
+                id: 'eyp', name: 'Eyüpspor', short: 'EYP', stadium: 'Recep Tayyip Erdoğan', color: '#5c2d91', color2: '#fdb912', budget: 19.0, europe: null,
                 players: [
-                    ['Mateusz Lis', 'KL', 76, 79, 29], ['Arda Özçimen', 'KL', 72, 79, 24], ['Héliton', 'STP', 76, 77, 30],
-                    ['Koray Günter', 'STP', 75, 75, 31], ['Taha Altıkardeş', 'STP', 75, 82, 22], ['Malcom Bokele', 'STP', 75, 80, 26],
-                    ['Djalma Silva', 'SLB', 74, 75, 31], ['İsmail Köybaşı', 'SLB', 72, 72, 36], ['Nazım Sangaré', 'SĞB', 74, 74, 31],
-                    ['Ogün Bayrak', 'SĞB', 73, 76, 27], ['Anthony Dennis', 'MDO', 74, 82, 21], ['Isaac Solet', 'MDO', 76, 81, 24],
-                    ['Doğan Erdoğan', 'MO', 73, 74, 29], ['David Tijanić', 'MOO', 75, 77, 28], ['Rômulo Cardoso', 'SNT', 78, 84, 24],
-                    ['Juan', 'SNT', 75, 82, 23], ['Kubilay Kanatsızkuş', 'SNT', 73, 74, 28]
+                    ['Bilgin', 'KL', 74, 80, 22], ['Keseci', 'KL', 71, 78, 20], ['Moldovan', 'KL', 78, 80, 28],
+                    ['Yiğit Demir', 'STP', 73, 78, 23], ['El Yamiq', 'STP', 77, 77, 34], ['Giordano', 'SLB', 75, 79, 25], ['Jules', 'STP', 75, 78, 27], ['Berhan Şatlı', 'SĞB', 72, 78, 21],
+                    ['Ülvan', 'SĞB', 74, 78, 25], ['Yaşar', 'STP', 74, 78, 24], ['Popov', 'SĞB', 75, 77, 28], ['M. Demir', 'SLB', 73, 78, 23],
+                    ['H. Akman', 'MO', 74, 82, 21], ['David Costa', 'MOO', 77, 81, 25], ['Massanga', 'MDO', 75, 78, 27], ['Raux Yao', 'MDO', 77, 80, 26], ['Sabiri', 'MOO', 77, 77, 29],
+                    ['İlter', 'MO', 73, 76, 26], ['Boutobba', 'SĞK', 76, 78, 27], ['Pintor', 'SLK', 75, 78, 25],
+                    ['Ömer Ahmet Ceyhan', 'SNT', 72, 79, 20], ['Abdullahi', 'SNT', 75, 79, 24], ['Barası', 'SNT', 75, 80, 23], ['Karakaş', 'SĞK', 73, 78, 22], ['Michalak', 'SĞK', 75, 76, 28],
+                    ['Christ Sadia', 'SNT', 74, 80, 22], ['Sy', 'SLK', 75, 78, 26]
                 ]
             },
             {
-                id: 'eyp', name: 'Eyüpspor', short: 'EYP', stadium: 'Recep Tayyip Erdoğan', color: '#5c2d91', color2: '#fdb912', budget: 17.5, europe: null,
+                id: 'fb', name: 'Fenerbahçe', short: 'FB', stadium: 'Ülker Stadyumu', color: '#002d72', color2: '#ffed00', budget: 52.0, europe: 'Şampiyonlar Ligi',
                 players: [
-                    ['Berke Özer', 'KL', 77, 82, 25], ['Birkan Tetik', 'KL', 71, 73, 30], ['Robin Yalçın', 'STP', 74, 74, 32],
-                    ['Luccas Claro', 'STP', 75, 75, 34], ['Rúben Vezo', 'STP', 76, 76, 31], ['Caner Erkin', 'SLB', 74, 74, 37],
-                    ['Umut Meraş', 'SLB', 73, 73, 30], ['Leo Dubois', 'SĞB', 76, 76, 31], ['Melih Kabasakal', 'MDO', 74, 76, 29],
-                    ['Fredrik Midtsjø', 'MO', 76, 76, 32], ['Emre Akbaba', 'MOO', 76, 76, 33], ['Samu Sáiz', 'MOO', 75, 75, 35],
-                    ['Ahmed Kutucu', 'SLK', 77, 81, 26], ['Halil Akbunar', 'SĞK', 75, 75, 32], ['Sinan Gümüş', 'SĞK', 73, 73, 32],
-                    ['Mame Thiam', 'SNT', 78, 78, 33], ['Bruno', 'SNT', 74, 75, 32]
+                    ['Tarık Çetin', 'KL', 75, 76, 29], ['Ederson', 'KL', 87, 87, 32], ['Mert Günok', 'KL', 80, 80, 37], ['Kuzey Sapaz', 'KL', 71, 80, 19],
+                    ['Aké', 'STP', 83, 83, 31], ['Brown', 'SLB', 79, 85, 24], ['Y. Demir', 'STP', 74, 81, 22], ['Levent Mercan', 'SLB', 76, 79, 25], ['Mimović', 'SĞB', 77, 84, 21],
+                    ['Mert Müldür', 'SĞB', 79, 81, 27], ['Oosterwolde', 'SLB', 81, 85, 25], ['Peprah Oppong', 'STP', 75, 82, 22], ['Semedo', 'SĞB', 81, 81, 32], ['Škriniar', 'STP', 84, 84, 31], ['Kamil Efe Üregen', 'STP', 72, 81, 19],
+                    ['Marco Asensio', 'MOO', 83, 83, 30], ['Alaettin Ekici', 'MO', 73, 81, 20], ['Bartuğ Elmaz', 'MDO', 76, 82, 23], ['Guendouzi', 'MO', 83, 84, 27], ['Kanté', 'MDO', 84, 84, 35],
+                    ['Mert Hakan Yandaş', 'MO', 76, 76, 31], ['İsmail Yüksek', 'MDO', 81, 83, 27],
+                    ['Kerem Aktürkoğlu', 'SLK', 83, 84, 27], ['Oğuz Aydın', 'SĞK', 79, 83, 25], ['Greenwood', 'SĞK', 84, 88, 24], ['İrfan Can Kahveci', 'SĞK', 82, 82, 30],
+                    ['Lukaku', 'SNT', 84, 84, 33], ['Muriqi', 'SNT', 81, 81, 32], ['Dorgeles', 'SLK', 79, 85, 23]
                 ]
             },
             {
-                id: 'kas', name: 'Kasımpaşa', short: 'KAS', stadium: 'Recep Tayyip Erdoğan', color: '#1b3f8b', color2: '#ffffff', budget: 16.0, europe: null,
+                id: 'gs', name: 'Galatasaray', short: 'GS', stadium: 'RAMS Park', color: '#a90432', color2: '#fdb912', budget: 55.0, europe: 'Şampiyonlar Ligi',
                 players: [
-                    ['Andreas Gianniotis', 'KL', 75, 75, 33], ['Ali Emre Yanar', 'KL', 71, 74, 27], ['Kenneth Omeruo', 'STP', 75, 75, 32],
-                    ['Sadık Çiftpınar', 'STP', 73, 73, 33], ['Yasin Özcan', 'STP', 75, 84, 19], ['Kévin Rodrigues', 'SLB', 75, 75, 31],
-                    ['Cláudio Winck', 'SĞB', 75, 75, 31], ['Gökhan Gül', 'MDO', 74, 76, 27], ['Aytaç Kara', 'MO', 76, 76, 32],
-                    ['Haris Hajradinović', 'MOO', 77, 77, 32], ['Antonín Barák', 'MOO', 77, 77, 31], ['Mamadou Fall', 'SĞK', 75, 77, 28],
-                    ['Murtadha Ben Ouanes', 'SLK', 75, 75, 31], ['Nuno Da Costa', 'SNT', 76, 76, 35], ['Josip Brekalo', 'SLK', 77, 78, 27]
+                    ['Uğurcan Çakır', 'KL', 83, 84, 30], ['Günay Güvenç', 'KL', 76, 76, 35], ['E. E. Büyük', 'KL', 71, 81, 19], ['A. Yılmaz', 'KL', 71, 79, 20], ['J. Yılmaz', 'KL', 72, 79, 21],
+                    ['Kaan Ayhan', 'SĞB', 79, 79, 31], ['Abdülkerim Bardakcı', 'STP', 82, 82, 31], ['Bitshiabu', 'STP', 79, 86, 21], ['Eren Elmalı', 'SLB', 78, 81, 25], ['Jakobs', 'SLB', 80, 82, 26],
+                    ['Y. Kahraman', 'STP', 73, 81, 20], ['K. Karataş', 'SLB', 75, 80, 23], ['Sallai', 'SĞB', 80, 81, 29], ['Davinson Sánchez', 'STP', 85, 86, 30], ['Singo', 'SĞB', 82, 85, 25], ['A. Ünyay', 'STP', 73, 82, 19],
+                    ['E. Aydın', 'MDO', 75, 83, 22], ['Batrakov', 'MOO', 81, 88, 21], ['Gabriel Sara', 'MO', 84, 86, 26], ['İlkay Gündoğan', 'MO', 84, 84, 35], ['E. C. Karasu', 'MO', 72, 80, 19],
+                    ['F. Koçak', 'MOO', 72, 81, 19], ['Lemina', 'MDO', 81, 81, 32], ['Renato Nhaga', 'MO', 75, 83, 21], ['Torreira', 'MDO', 85, 85, 30], ['Ugochukwu', 'MDO', 79, 86, 22],
+                    ['Ogulcan Yancel', 'MO', 72, 80, 19], ['Yunus Akgün', 'SĞK', 81, 84, 25], ['Barış Alper Yılmaz', 'SĞK', 83, 86, 26],
+                    ['G. Gül', 'SNT', 73, 80, 21], ['C. Güner', 'SLK', 73, 81, 20], ['Rafael Leão', 'SLK', 87, 89, 27], ['Berat Luş', 'SLK', 73, 82, 19],
+                    ['Victor Osimhen', 'SNT', 89, 91, 27], ['Leroy Sané', 'SĞK', 85, 85, 30], ['A. Yüzgeç', 'SNT', 72, 81, 19]
                 ]
             },
             {
-                id: 'kon', name: 'Konyaspor', short: 'KON', stadium: 'Medaş Konya Büyükşehir', color: '#006633', color2: '#ffffff', budget: 15.5, europe: null,
+                id: 'gfk', name: 'Gaziantep FK', short: 'GFK', stadium: 'Kalyon Stadyumu', color: '#d71920', color2: '#111111', budget: 17.0, europe: null,
                 players: [
-                    ['Jakub Słowik', 'KL', 75, 75, 34], ['Deniz Ertaş', 'KL', 72, 81, 20], ['Adil Demirbağ', 'STP', 75, 77, 28],
-                    ['Uğurcan Yazğılı', 'STP', 74, 76, 26], ['Riechedly Bazoer', 'STP', 76, 77, 29], ['Guilherme', 'SLB', 76, 76, 35],
-                    ['Nikola Boranijašević', 'SĞB', 73, 73, 33], ['Marko Jevtović', 'MDO', 74, 74, 32], ['Oğulcan Ülgün', 'MO', 73, 76, 27],
-                    ['Pedrinho', 'MOO', 75, 77, 29], ['Danijel Aleksić', 'MOO', 75, 75, 34], ['Deniz Türüç', 'SĞK', 76, 76, 33],
-                    ['Yusuf Erdoğan', 'SLK', 74, 74, 33], ['Alassane Ndao', 'SĞK', 74, 76, 29], ['Umut Nayir', 'SNT', 75, 75, 32],
-                    ['Blaž Kramer', 'SNT', 75, 77, 29]
+                    ['İbrahim Kağan Alkış', 'KL', 71, 78, 20], ['C. Aslan', 'KL', 72, 77, 23], ['Dadakdeniz', 'KL', 74, 77, 26], ['Yusuf Nazar', 'KL', 71, 78, 20], ['Tobiasz', 'KL', 77, 82, 23],
+                    ['Abena', 'STP', 75, 76, 31], ['K. Çalhanoğlu', 'SLB', 74, 78, 25], ['Sabahattin Destici', 'SĞB', 72, 77, 22], ['Samet Kalkan', 'STP', 72, 78, 21], ['Kızıldağ', 'STP', 75, 78, 27],
+                    ['Luis Pérez', 'SĞB', 75, 75, 31], ['Sangaré', 'SĞB', 74, 74, 31], ['Sarıkaya', 'SLB', 73, 77, 24], ['Sylla', 'STP', 75, 79, 25],
+                    ['Sorescu', 'SĞK', 76, 76, 28], ['Bacuna', 'MO', 76, 76, 28], ['Camara', 'MDO', 75, 79, 25], ['Gassama', 'MDO', 74, 78, 24], ['Mehmet Genç', 'MO', 72, 78, 21],
+                    ['Gidado', 'MO', 74, 79, 23], ['Kozłowski', 'MO', 77, 84, 22], ['Maxim', 'MOO', 76, 76, 35], ['Meleke', 'MDO', 74, 77, 26], ['Müjdeci', 'MOO', 72, 78, 21],
+                    ['Özçiçek', 'MO', 74, 76, 27], ['Eren Sirma', 'SLK', 72, 78, 20], ['Cihan', 'SĞK', 72, 78, 21],
+                    ['Akmelek', 'SNT', 72, 78, 20], ['Bavuk', 'SNT', 73, 78, 23], ['Dervişoğlu', 'SNT', 75, 78, 26], ['Serdar Dursun', 'SNT', 74, 74, 34], ['Hansen', 'SNT', 75, 79, 24],
+                    ['Ali Osman Kalın', 'SNT', 72, 78, 20], ['Kulašin', 'SĞK', 75, 81, 22], ['Stewart', 'SLK', 75, 78, 26]
                 ]
             },
             {
-                id: 'ant', name: 'Antalyaspor', short: 'ANT', stadium: 'Corendon Airlines Park', color: '#e30613', color2: '#ffffff', budget: 15.0, europe: null,
+                id: 'gen', name: 'Gençlerbirliği', short: 'GB', stadium: 'Eryaman Stadyumu', color: '#d71920', color2: '#111111', budget: 17.5, europe: null,
                 players: [
-                    ['Kenan Pirić', 'KL', 75, 75, 31], ['Abdullah Yiğiter', 'KL', 70, 74, 26], ['Veysel Sarı', 'STP', 73, 73, 37],
-                    ['Thalisson Kelven', 'STP', 74, 76, 27], ['Emrecan Uzunhan', 'STP', 72, 78, 25], ['Güray Vural', 'SLB', 74, 74, 37],
-                    ['Bünyamin Balcı', 'SĞB', 75, 79, 25], ['Erdal Rakip', 'MDO', 74, 75, 30], ['Jakub Kałuziński', 'MDO', 75, 81, 23],
-                    ['Ramzi Safouri', 'MOO', 75, 75, 30], ['Sander van de Streek', 'MOO', 75, 75, 32], ['Sam Larsson', 'SLK', 76, 76, 32],
-                    ['Andros Townsend', 'SĞK', 75, 75, 34], ['Moussa Djenepo', 'SLK', 75, 77, 27], ['Braian Samudio', 'SNT', 75, 75, 30],
-                    ['Adolfo Gaich', 'SNT', 74, 76, 27]
+                    ['Akkan', 'KL', 75, 75, 31], ['İrfan Can Eğribayat', 'KL', 78, 80, 28], ['H. Oğul', 'KL', 71, 78, 21],
+                    ['Aydar', 'STP', 73, 77, 24], ['Baltacı', 'STP', 75, 81, 23], ['Çavuşoğlu', 'SĞB', 73, 76, 26], ['Çelik', 'SĞB', 77, 78, 29], ['Dursun', 'STP', 73, 76, 26],
+                    ['Goutas', 'STP', 76, 76, 32], ['Pereira', 'SĞB', 75, 76, 30], ['Rodrigues', 'SLB', 75, 75, 31], ['Bilal Sarı', 'STP', 72, 78, 21], ['Thalisson', 'STP', 75, 77, 27], ['Üzüm', 'SLB', 73, 76, 27],
+                    ['Baycu', 'MO', 72, 78, 21], ['Diabate', 'MDO', 75, 78, 26], ['Erdem', 'MO', 73, 77, 24], ['Etebo', 'MDO', 75, 75, 30], ['Rafael Luís', 'MDO', 75, 83, 21],
+                    ['Niasse', 'MDO', 75, 78, 26], ['Tongya', 'MOO', 76, 82, 24], ['Salih Uçan', 'MO', 76, 76, 32], ['Ülgün', 'MO', 74, 76, 28], ['Gouveia', 'SĞK', 76, 81, 24], ['Traoré', 'SLK', 76, 78, 28],
+                    ['Arda Aslan Erk', 'SNT', 72, 79, 20], ['Koïta', 'SNT', 74, 74, 35], ['Martor', 'SNT', 74, 79, 23], ['Pedro Mendes', 'SNT', 76, 78, 26], ['Orakpo', 'SNT', 74, 80, 22],
+                    ['Ayaz Özcan', 'SLK', 72, 79, 20], ['Hasan Temel', 'SNT', 72, 78, 21]
                 ]
             },
             {
-                id: 'aln', name: 'Alanyaspor', short: 'ALN', stadium: 'GAİN Park Stadyumu', color: '#f37021', color2: '#00843d', budget: 14.5, europe: null,
+                id: 'goz', name: 'Göztepe', short: 'GÖZ', stadium: 'Gürsel Aksel Stadı', color: '#ffcc00', color2: '#e30613', budget: 20.5, europe: null,
                 players: [
-                    ['Ertuğrul Taşkıran', 'KL', 74, 74, 36], ['Yusuf Karagöz', 'KL', 71, 76, 26], ['Fidan Aliti', 'STP', 74, 74, 32],
-                    ['Nuno Lima', 'STP', 74, 78, 24], ['Fatih Aksoy', 'STP', 73, 74, 28], ['Jure Balkovec', 'SLB', 74, 74, 31],
-                    ['Florent Hadergjonaj', 'SĞB', 75, 75, 31], ['Richard', 'MDO', 74, 74, 36], ['Gaius Makouta', 'MO', 74, 76, 28],
-                    ['Efecan Karaca', 'SĞK', 74, 74, 36], ['Nicolas Janvier', 'MOO', 74, 77, 27], ['Loide Augusto', 'SLK', 74, 78, 26],
-                    ['Rony Lopes', 'SĞK', 75, 75, 30], ['Sergio Córdova', 'SNT', 75, 77, 28], ['Serdar Dursun', 'SNT', 74, 74, 34]
+                    ['Gugeshashvili', 'KL', 77, 80, 26], ['Özçimen', 'KL', 73, 79, 24], ['Öztürk', 'KL', 72, 77, 23], ['Nevzat Üzel', 'KL', 71, 78, 20],
+                    ['Godói', 'STP', 76, 78, 28], ['Altıkardeş', 'STP', 76, 82, 22], ['Bokele', 'STP', 76, 80, 26], ['Sonko-Sundberg', 'STP', 75, 76, 29], ['Ege Yıldırım', 'SLB', 72, 79, 21],
+                    ['Akonnor', 'MDO', 74, 80, 22], ['Anjorin', 'MO', 77, 83, 24], ['O. Bayrak', 'SĞB', 74, 77, 27], ['Bekiroğlu', 'MOO', 75, 76, 30], ['Rhaldney', 'MDO', 76, 79, 27],
+                    ['Kurtulan', 'SĞK', 74, 79, 24], ['Alex Matos', 'MO', 75, 83, 21], ['Dismas', 'MDO', 74, 79, 23], ['Sarıgül', 'MO', 73, 78, 22], ['Şirin', 'SLB', 73, 78, 22],
+                    ['Antunes', 'SLK', 76, 79, 26], ['André Henrique', 'SNT', 76, 81, 24], ['Armstrong', 'SNT', 78, 79, 29], ['Bayrakdar', 'SĞK', 74, 78, 24],
+                    ['Böke', 'SNT', 73, 78, 23], ['Janderson', 'SĞK', 76, 78, 27], ['Juan', 'SNT', 76, 82, 24]
                 ]
             },
             {
-                id: 'riz', name: 'Çaykur Rizespor', short: 'RİZ', stadium: 'Çaykur Didi Stadyumu', color: '#0066b3', color2: '#009640', budget: 15.0, europe: null,
+                id: 'kas', name: 'Kasımpaşa', short: 'KAS', stadium: 'Recep Tayyip Erdoğan', color: '#1b3f8b', color2: '#ffffff', budget: 18.5, europe: null,
                 players: [
-                    ['Ivo Grbić', 'KL', 76, 77, 30], ['Tarık Çetin', 'KL', 72, 74, 29], ['Attila Mocsi', 'STP', 75, 79, 25],
-                    ['Khusniddin Alikulov', 'STP', 75, 78, 26], ['Anıl Yaşar', 'STP', 72, 77, 23], ['Casper Højer', 'SLB', 74, 74, 31],
-                    ['Taha Şahin', 'SĞB', 74, 78, 25], ['Amir Hadžiahmetović', 'MDO', 76, 77, 28], ['Giannis Papanikolaou', 'MDO', 75, 77, 27],
-                    ['Dal Varešanović', 'MOO', 75, 80, 24], ['Ibrahim Olawoyin', 'MOO', 76, 78, 28], ['Rachid Ghezzal', 'SĞK', 76, 76, 33],
-                    ['Altin Zeqiri', 'SLK', 74, 78, 25], ['Babajide David', 'SĞK', 74, 75, 30], ['Ali Sowe', 'SNT', 76, 76, 31],
-                    ['Vaclav Jurečka', 'SNT', 75, 75, 31]
+                    ['Albayrak', 'KL', 71, 78, 21], ['Gianniotis', 'KL', 75, 75, 33], ['Yanar', 'KL', 72, 75, 27],
+                    ['Salih Arıcı', 'STP', 72, 78, 21], ['Arous', 'SĞB', 74, 78, 25], ['Aydın', 'STP', 73, 77, 24], ['Ö. Bayram', 'SLB', 73, 73, 34], ['Çörekçi', 'SĞB', 72, 72, 34],
+                    ['Dağbaşı', 'SĞB', 73, 77, 24], ['Frimpong', 'SLB', 75, 79, 24], ['Ilie', 'STP', 75, 79, 25], ['Jessen', 'SLB', 75, 80, 23], ['Karapo', 'STP', 74, 81, 22],
+                    ['Mouanga', 'STP', 75, 79, 25], ['Winck', 'SĞB', 75, 75, 31],
+                    ['Baldursson', 'MO', 76, 81, 24], ['Boz', 'MO', 72, 78, 21], ['Demirbay', 'MO', 78, 78, 32], ['Hajradinović', 'MOO', 77, 77, 32], ['Elson Mendes', 'MDO', 74, 79, 23],
+                    ['Müjde', 'MO', 73, 77, 24], ['Rak-Sakyi', 'SĞK', 77, 83, 23], ['Kol', 'SLK', 74, 79, 24], ['Rafferty', 'MDO', 74, 78, 24],
+                    ['Sinan Alkaş', 'SNT', 72, 78, 21], ['Bektaş', 'SĞK', 73, 78, 23], ['Benedyczak', 'SNT', 77, 81, 25], ['Deniz', 'SNT', 73, 78, 22], ['Diabaté', 'SLK', 76, 77, 30],
+                    ['Diarra', 'SNT', 75, 79, 25], ['Ben Ouanes', 'SLK', 75, 75, 31], ['Güven Yalçın', 'SNT', 76, 78, 27]
                 ]
             },
             {
-                id: 'gfk', name: 'Gaziantep FK', short: 'GFK', stadium: 'Kalyon Stadyumu', color: '#d71920', color2: '#111111', budget: 14.0, europe: null,
+                id: 'koc', name: 'Kocaelispor', short: 'KOC', stadium: 'Yıldız Entegre Kocaeli', color: '#00843d', color2: '#111111', budget: 17.5, europe: null,
                 players: [
-                    ['Sokratis Dioudis', 'KL', 75, 75, 33], ['Mustafa Burak Bozan', 'KL', 71, 76, 25], ['Arda Kızıldağ', 'STP', 74, 77, 27],
-                    ['Bruno Viana', 'STP', 74, 74, 31], ['Ertuğrul Ersoy', 'STP', 73, 74, 29], ['Mustafa Eskihellaç', 'SLB', 74, 75, 28],
-                    ['Ömürcan Artan', 'SĞB', 72, 75, 26], ['Badou Ndiaye', 'MO', 75, 75, 35], ['Kacper Kozłowski', 'MO', 75, 83, 22],
-                    ['Alexandru Maxim', 'MOO', 76, 76, 35], ['Deian Sorescu', 'SĞK', 75, 76, 28], ['Christopher Lungoyi', 'SLK', 73, 77, 25],
-                    ['David Okereke', 'SNT', 76, 77, 28], ['Kenan Kodro', 'SNT', 74, 74, 32], ['Halil Dervişoğlu', 'SNT', 74, 77, 26]
+                    ['Öztaşdelen', 'KL', 73, 78, 23], ['Piri', 'KL', 73, 74, 31],
+                    ['Ceylan', 'SĞB', 73, 76, 27], ['Cinan', 'SLB', 73, 76, 27], ['Dijksteel', 'SĞB', 75, 76, 29], ['Haïdara', 'SLB', 75, 76, 33], ['Maglica', 'STP', 74, 76, 28],
+                    ['Ortakaya', 'STP', 75, 81, 22], ['Öztonga', 'STP', 73, 78, 24], ['Zoukrou', 'STP', 75, 81, 23], ['Bingöl', 'SĞB', 73, 74, 31], ['Yıldız', 'STP', 73, 77, 24], ['Rivas', 'SLB', 74, 77, 26],
+                    ['Ege Bilim', 'MO', 72, 78, 21], ['Hulusi Destici', 'MDO', 72, 78, 21], ['Gulliksen', 'MOO', 76, 82, 22], ['Berkan Kutlu', 'MO', 76, 77, 28], ['Show', 'MDO', 75, 76, 27],
+                    ['Susoho', 'MDO', 74, 82, 21], ['Haydar Karataş', 'SLK', 72, 79, 20],
+                    ['Agyei', 'SĞK', 75, 76, 28], ['Altunbaş', 'SNT', 73, 78, 24], ['Ayé', 'SNT', 76, 77, 29], ['Baku', 'SĞK', 77, 78, 28], ['Demir', 'SNT', 73, 78, 22],
+                    ['Arda Ozyar', 'SNT', 72, 78, 20], ['Gonçalo Santos Sousa', 'SLK', 74, 81, 21], ['Yıldız', 'SNT', 73, 77, 24]
                 ]
             },
             {
-                id: 'kay', name: 'Kayserispor', short: 'KAY', stadium: 'RHG Enertürk Enerji', color: '#ffcc00', color2: '#d71920', budget: 13.5, europe: null,
+                id: 'kon', name: 'Konyaspor', short: 'KON', stadium: 'Medaş Konya Büyükşehir', color: '#006633', color2: '#ffffff', budget: 19.0, europe: null,
                 players: [
-                    ['Bilal Bayazit', 'KL', 76, 79, 26], ['Onurcan Piri', 'KL', 71, 73, 31], ['Majid Hosseini', 'STP', 75, 76, 29],
-                    ['Joseph Attamah', 'STP', 73, 73, 31], ['Arif Kocaman', 'STP', 72, 80, 22], ['Lionel Carole', 'SLB', 73, 73, 34],
-                    ['Gökhan Sazdağı', 'SĞB', 74, 74, 31], ['Kartal Kayra Yılmaz', 'MDO', 75, 79, 25], ['Ali Karimi', 'MDO', 74, 74, 32],
-                    ['Mehdi Bourabia', 'MO', 74, 74, 34], ['Miguel Cardoso', 'SLK', 76, 76, 31], ['Aylton Boa Morte', 'SĞK', 74, 74, 32],
-                    ['Ramazan Civelek', 'SĞK', 72, 72, 30], ['Duckens Nazon', 'SNT', 75, 75, 31], ['Stéphane Bahoken', 'SNT', 74, 74, 33]
+                    ['Aydın', 'KL', 72, 77, 23], ['Ertaş', 'KL', 74, 82, 21], ['Güngördü', 'KL', 74, 76, 27],
+                    ['Andzouana', 'SĞB', 75, 76, 29], ['Awaziem', 'STP', 77, 77, 29], ['Baniya', 'STP', 75, 78, 27], ['Boşluk', 'SLB', 72, 78, 21], ['Da Mata', 'STP', 75, 81, 22],
+                    ['Demirbağ', 'STP', 75, 77, 28], ['Elgun', 'SLB', 72, 78, 21], ['Masuaku', 'SLB', 77, 77, 32], ['Oğuz', 'SĞB', 73, 73, 33], ['Yanik', 'STP', 72, 78, 21], ['Yazğılı', 'STP', 74, 76, 26],
+                    ['Bardhi', 'MOO', 77, 77, 30], ['Çobanoğlu', 'MO', 73, 77, 24], ['Doğan', 'MO', 73, 77, 24], ['İbrahimoğlu', 'MOO', 74, 78, 25], ['Jevtović', 'MDO', 74, 74, 32],
+                    ['Seçil', 'MDO', 72, 78, 21], ['Tóth', 'MO', 76, 82, 21], ['Dompé', 'SLK', 77, 77, 30], ['Diogo Gonçalves', 'SĞK', 77, 78, 29], ['Türüç', 'SĞK', 76, 76, 33],
+                    ['Bars', 'SLK', 73, 78, 22], ['Colley', 'SLK', 75, 76, 31], ['Destan', 'SNT', 76, 81, 23], ['Mostafa Mohamed', 'SNT', 79, 81, 28], ['Muleka', 'SNT', 76, 78, 26],
+                    ['Seven', 'SNT', 72, 78, 21], ['Var', 'SNT', 72, 78, 21]
                 ]
             },
             {
-                id: 'siv', name: 'Sivasspor', short: 'SİV', stadium: 'BG Grup 4 Eylül', color: '#e30613', color2: '#ffffff', budget: 14.0, europe: null,
+                id: 'riz', name: 'Çaykur Rizespor', short: 'RİZ', stadium: 'Çaykur Didi Stadyumu', color: '#0066b3', color2: '#009640', budget: 18.5, europe: null,
                 players: [
-                    ['Ali Şaşal Vural', 'KL', 74, 74, 35], ['Đorđe Nikolić', 'KL', 73, 75, 28], ['Uroš Radaković', 'STP', 74, 74, 31],
-                    ['Noah Sonko Sundberg', 'STP', 74, 76, 29], ['Samba Camara', 'STP', 73, 73, 33], ['Uğur Çiftçi', 'SLB', 74, 74, 33],
-                    ['Murat Paluli', 'SĞB', 73, 73, 31], ['Samuel Moutoussamy', 'MDO', 75, 76, 29], ['Charis Charisis', 'MO', 75, 75, 31],
-                    ['Alex Pritchard', 'MOO', 75, 75, 32], ['Emrah Başsan', 'SĞK', 73, 73, 33], ['Garry Rodrigues', 'SLK', 75, 75, 35],
-                    ['Queensy Menig', 'SLK', 74, 75, 30], ['Rey Manaj', 'SNT', 78, 79, 29], ['Fode Koita', 'SNT', 73, 73, 35]
+                    ['Doğan', 'KL', 73, 78, 23], ['Done', 'KL', 71, 78, 20], ['Fofana', 'KL', 77, 81, 25], ['Görgen', 'KL', 73, 75, 28],
+                    ['Ariss', 'SLB', 74, 78, 25], ['Ayan', 'STP', 73, 77, 24], ['Bakayoko', 'STP', 75, 79, 25], ['Erdem', 'SĞB', 73, 77, 24], ['Mocsi', 'STP', 76, 79, 25],
+                    ['Pala', 'SLB', 73, 76, 26], ['Sagnan', 'STP', 76, 79, 27], ['Şahin', 'SĞB', 75, 79, 25], ['Sanuç', 'STP', 75, 78, 26],
+                    ['Antalyalı', 'MDO', 74, 74, 31], ['Bozdoğan', 'MO', 76, 80, 25], ['Capoğlu', 'MO', 72, 78, 21], ['Diakité', 'MDO', 76, 80, 25], ['Laçi', 'MO', 76, 77, 30],
+                    ['Olawoyin', 'MOO', 76, 78, 28], ['Varešanović', 'MOO', 76, 80, 24], ['Yılmaz', 'MO', 73, 77, 24], ['Bulut', 'SĞK', 73, 77, 24], ['Awokoya-Mebude', 'SĞK', 75, 82, 21],
+                    ['Borrelli', 'SNT', 76, 79, 26], ['Doicaru', 'SNT', 73, 81, 19], ['Kutucu', 'SLK', 78, 81, 26], ['Mihăilă', 'SLK', 77, 80, 26], ['Sowe', 'SNT', 76, 76, 31], ['Mustafa Tosun', 'SNT', 72, 78, 20]
                 ]
             },
             {
-                id: 'gen', name: 'Gençlerbirliği', short: 'GB', stadium: 'Eryaman Stadyumu', color: '#d71920', color2: '#111111', budget: 13.0, europe: null,
+                id: 'sam', name: 'Samsunspor', short: 'SAM', stadium: '19 Mayıs Stadyumu', color: '#d71920', color2: '#ffffff', budget: 19.0, europe: null,
                 players: [
-                    ['Erhan Erentürk', 'KL', 73, 74, 30], ['Ertuğrul Çetin', 'KL', 71, 76, 22], ['Alperen Babacan', 'STP', 73, 75, 28],
-                    ['Francis Nzaba', 'STP', 73, 78, 23], ['Sinan Osmanoğlu', 'STP', 72, 72, 36], ['Yasin Güreler', 'SLB', 72, 72, 34],
-                    ['Oğuzhan Berber', 'SĞB', 72, 72, 33], ['Mikail Okyar', 'MDO', 73, 76, 27], ['Ensar Kemaloğlu', 'MO', 72, 77, 24],
-                    ['Amilton', 'SĞK', 73, 73, 36], ['Cengiz Ünder', 'SĞK', 78, 79, 28], ['Metehan Mimaroğlu', 'SLK', 73, 73, 31],
-                    ['Mustafa Yatabaré', 'SNT', 72, 72, 40], ['Moussa Djitté', 'SNT', 74, 77, 26], ['Rahman Buğra Çağıran', 'MO', 72, 72, 31]
+                    ['Bayazıt', 'KL', 76, 79, 27], ['Okan Kocuk', 'KL', 76, 78, 30], ['Efe Berat Töruz', 'KL', 71, 79, 19], ['Efe Üstün', 'KL', 71, 78, 20],
+                    ['Albak', 'SLB', 73, 78, 22], ['Çetin', 'STP', 74, 76, 29], ['Çift', 'STP', 74, 80, 22], ['Drapiński', 'STP', 75, 81, 22], ['Eraković', 'STP', 77, 82, 25],
+                    ['Guarino', 'STP', 75, 81, 23], ['Tan', 'SĞB', 73, 78, 23], ['Yusuf Yurtsever', 'SLB', 72, 78, 21],
+                    ['Mendes', 'SĞB', 75, 78, 26], ['Tómasson', 'SLB', 75, 79, 25], ['Kayan', 'MDO', 74, 77, 26], ['Onur', 'MO', 73, 77, 24], ['Sekongo', 'MDO', 75, 80, 23],
+                    ['Afonso Sousa', 'MOO', 77, 81, 26], ['Watt', 'MO', 74, 78, 25], ['Yüksel', 'MO', 74, 76, 28],
+                    ['Øhlenschlæger', 'MOO', 75, 81, 22], ['Assoumou', 'SLK', 74, 79, 23], ['Bayo', 'SNT', 77, 78, 29], ['Coulibaly', 'SĞK', 75, 79, 25], ['Saikuba Jarju', 'SNT', 73, 81, 19],
+                    ['Kaya', 'SNT', 73, 78, 23], ['Kılınç', 'SLK', 76, 76, 31], ['Tavşan', 'SĞK', 75, 79, 25]
                 ]
             },
             {
-                id: 'koc', name: 'Kocaelispor', short: 'KOC', stadium: 'Yıldız Entegre Kocaeli', color: '#00843d', color2: '#111111', budget: 14.0, europe: null,
+                id: 'ts', name: 'Trabzonspor', short: 'TS', stadium: 'Papara Park', color: '#800020', color2: '#3bb9ff', budget: 42.0, europe: 'Konferans Ligi',
                 players: [
-                    ['Gökhan Değirmenci', 'KL', 73, 73, 37], ['Harun Tekin', 'KL', 72, 72, 36], ['Aaron Appindangoyé', 'STP', 74, 74, 34],
-                    ['Caner Osmanpaşa', 'STP', 72, 72, 38], ['Tarkan Serbest', 'STP', 73, 73, 31], ['Muharrem Cinan', 'SLB', 72, 75, 27],
-                    ['Ahmet Oğuz', 'SĞB', 73, 73, 33], ['Josip Vuković', 'MDO', 74, 74, 33], ['Pedrinho', 'MO', 74, 74, 33],
-                    ['Cihat Çelik', 'MO', 73, 74, 30], ['Giorgi Beridze', 'SLK', 74, 75, 28], ['Ryan Mendes', 'SĞK', 75, 75, 36],
-                    ['Barış Alıcı', 'SĞK', 73, 74, 28], ['Markão', 'SNT', 76, 76, 31], ['Oğulcan Çağlayan', 'SNT', 73, 73, 29]
+                    ['Çevikkan', 'KL', 73, 83, 20], ['Erol Çolak', 'KL', 71, 79, 20], ['Onana', 'KL', 82, 83, 30], ['A. Yıldırım', 'KL', 71, 79, 20],
+                    ['Akaydın', 'STP', 75, 75, 32], ['Akçay', 'SĞB', 73, 79, 22], ['Eskihellaç', 'SLB', 75, 76, 28], ['Lopes Cabral', 'SLB', 75, 79, 25], ['Nwaiwu', 'STP', 76, 82, 22],
+                    ['Özkacar', 'STP', 77, 81, 25], ['Pina', 'SĞB', 76, 80, 25], ['Savić', 'STP', 80, 80, 35], ['A. Tekke', 'STP', 72, 80, 20],
+                    ['Bouchouari', 'MO', 77, 83, 24], ['Yiğithan Çubukçu', 'MO', 72, 79, 20], ['Ertem', 'MDO', 72, 79, 21], ['Fabinho', 'MDO', 82, 82, 32], ['Jabol-Folcarelli', 'MO', 76, 80, 26],
+                    ['Kabasakal', 'MDO', 74, 76, 30], ['Malinovskyi', 'MOO', 79, 79, 33], ['Mendy', 'MDO', 80, 83, 26], ['Muçi', 'MOO', 79, 84, 25], ['Tufan', 'MO', 76, 76, 31],
+                    ['Mohamed Salah', 'SĞK', 88, 88, 34], ['Saviolo', 'SĞK', 73, 81, 20],
+                    ['Alkurt', 'SNT', 72, 79, 20], ['Çanak', 'SLK', 75, 83, 21], ['Franculino Djú', 'SNT', 79, 86, 21], ['Habeşoğlu', 'SNT', 72, 79, 21], ['Mimaroğlu', 'SLK', 73, 73, 31],
+                    ['Nayir', 'SNT', 75, 75, 32], ['Onuachu', 'SNT', 80, 80, 32], ['Şimşir', 'SLK', 77, 83, 23]
                 ]
             }
         ];
