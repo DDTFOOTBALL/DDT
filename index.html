@@ -123,36 +123,36 @@
 
         <main class="max-w-5xl mx-auto p-4 space-y-6">
             <!-- ==================== 1. KADRO & SAHA SEKMESİ ==================== -->
-            <section id="tab-squad" class="space-y-4">
-                <div class="rounded-3xl bg-stadium-900 border border-slate-800 p-4 sm:p-5 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-base font-black text-white">İlk 11 Saha Dizilişi</h3>
-                            <p class="text-[11px] text-slate-400">Oyuncuya tıklayıp aynı mevkideki yedeklerle değiştir veya basılı tutup sürükleyerek yer değiştir.</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <select id="formation-select" onchange="changeFormation(this.value)" class="rounded-xl bg-stadium-950 border border-slate-700 px-3 py-2 text-xs font-extrabold text-gold-400 focus:outline-none"></select>
-                            <button type="button" onclick="autoSelectBest11()" class="rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 px-3 py-2 text-xs font-black text-emerald-300 transition">
-                                En İyi 11
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="pitch-board" class="pitch-bg relative rounded-2xl p-4 sm:p-6 min-h-[340px] flex flex-col justify-between gap-4 shadow-inner"></div>
+                    <div id="pitch-board" class="pitch-bg relative overflow-hidden rounded-2xl p-4 sm:p-6 min-h-[360px] flex flex-col justify-between gap-4 shadow-inner"></div>
 
                     <div id="swap-helper-box" class="hidden rounded-2xl bg-stadium-950 border border-gold-500/40 p-4 space-y-3">
-                        <div class="flex items-center justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
                             <span id="swap-helper-title" class="text-xs font-black text-gold-400">Alternatif Oyuncular</span>
                             <button type="button" onclick="closeSwapHelper()" class="text-xs font-bold text-slate-400 hover:text-white">Kapat ✕</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 bg-stadium-900/90 border border-slate-800 p-1.5 rounded-xl">
+                            <span class="text-[10px] font-black text-slate-400 px-1.5">Mevki Seç:</span>
+                            <button type="button" onclick="filterSwapPosition('ALL')" data-pos-filter="ALL" class="swap-pos-btn rounded-lg px-2.5 py-1 text-[11px] font-black bg-gold-500 text-slate-950">Tümü</button>
+                            <button type="button" onclick="filterSwapPosition('KL')" data-pos-filter="KL" class="swap-pos-btn rounded-lg px-2.5 py-1 text-[11px] font-black bg-stadium-950 text-slate-300">KL</button>
+                            <button type="button" onclick="filterSwapPosition('SLB')" data-pos-filter="SLB" class="swap-pos-btn rounded-lg px-2.5 py-1 text-[11px] font-black bg-stadium-950 text-slate-300">SLB</button>
+                            <button type="button" onclick="filterSwapPosition('STP')" data-pos-filter="STP" class="swap-pos-btn rounded-lg px-2.5 py-1 text-[11px] font-black bg-stadium-950 text-slate-300">STP</button>
+                            <button type="button" onclick="filterSwapPosition('SĞB')" data-pos-filter="SĞB" class="swap-pos-btn rounded-lg px-2.5 py-1 text-[11px] font-black bg-stadium-950 text-slate-300">SĞB</button>
+                            <button type="button" onclick="filterSwapPosition('OS')" data-pos-filter="OS" class="swap-pos-btn rounded-lg px-2.5 py-1 text-[11px] font-black bg-stadium-950 text-slate-300">OS</button>
+                            <button type="button" onclick="filterSwapPosition('FV')" data-pos-filter="FV" class="swap-pos-btn rounded-lg px-2.5 py-1 text-[11px] font-black bg-stadium-950 text-slate-300">FV</button>
                         </div>
                         <div id="swap-candidates-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
                     </div>
                 </div>
 
                 <div class="rounded-3xl bg-stadium-900 border border-slate-800 p-4 sm:p-5 space-y-3">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-base font-black text-white">A Takım Kadrosu</h3>
-                        <span id="team-power-pill" class="rounded-xl bg-gold-500/20 border border-gold-500/30 px-3 py-1 text-xs font-black text-gold-400">Takım Gücü: 84.0</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openCompareModal()" class="rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 px-3 py-1 text-xs font-black text-indigo-300 transition">
+                                ⚖️ Oyuncu Karşılaştır
+                            </button>
+                            <span id="team-power-pill" class="rounded-xl bg-gold-500/20 border border-gold-500/30 px-3 py-1 text-xs font-black text-gold-400">Takım Gücü: 84.0</span>
+                        </div>
                     </div>
                     <div id="squad-list-container" class="space-y-2"></div>
                 </div>
@@ -412,6 +412,30 @@
                 <button type="button" onclick="closePlayerDetailModal()" class="rounded-xl bg-stadium-800 px-3 py-1 text-xs font-bold text-slate-300">Kapat ✕</button>
             </div>
             <div id="player-detail-content" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== OYUNCU KARŞILAŞTIRMA MODALI ==================== -->
+    <div id="compare-modal" class="fixed inset-0 z-[65] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl rounded-3xl bg-stadium-900 border border-indigo-500/40 p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <h3 class="text-base font-black text-white">⚖️ Futbolcu Karşılaştırma Merkezi</h3>
+                    <p class="text-[11px] text-slate-400">İki oyuncuyu reyting, potansiyel, piyasa değeri ve sezon istatistiklerine göre kıyasla.</p>
+                </div>
+                <button type="button" onclick="closeCompareModal()" class="rounded-xl bg-stadium-800 px-3 py-1.5 text-xs font-bold text-slate-300">Kapat ✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-gold-400 mb-1">1. Futbolcu</label>
+                    <select id="compare-player-1" onchange="renderCompareResults()" class="w-full rounded-xl bg-stadium-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:border-gold-500 focus:outline-none"></select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-indigo-300 mb-1">2. Futbolcu</label>
+                    <select id="compare-player-2" onchange="renderCompareResults()" class="w-full rounded-xl bg-stadium-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:border-indigo-500 focus:outline-none"></select>
+                </div>
+            </div>
+            <div id="compare-result-body" class="space-y-2.5"></div>
         </div>
     </div>
 
@@ -708,6 +732,8 @@
 
         let gameState = null;
         let selectedPitchIndex = null;
+        let selectedPitchSlotPos = null;
+        let activeSwapPosFilter = 'ALL';
         let draggedPitchIndex = null;
         let touchHoldTimer = null;
         let touchDraggingIndex = null;
@@ -1052,7 +1078,9 @@
             const formSelect = document.getElementById('formation-select');
             if (formSelect) formSelect.value = club.formation;
 
-            const slots = (FORMATIONS[club.formation] || FORMATIONS['4-2-3-1']).slots;
+            const customSlots = club.customSlotPositions || {};
+            const baseSlots = (FORMATIONS[club.formation] || FORMATIONS['4-2-3-1']).slots;
+            const slots = baseSlots.map((s, i) => customSlots[i] || s);
             const rows = { FV: [], OS: [], DEF: [], KL: [] };
 
             slots.forEach((slotPos, idx) => {
@@ -1063,6 +1091,21 @@
                 else if (slotPos === 'OS') rows.OS.push(entry);
                 else rows.FV.push(entry);
             });
+
+            const pitchLinesOverlay = `
+                <div class="pointer-events-none absolute inset-0">
+                    <!-- Orta Saha Çizgisi ve Orta Yuvarlak -->
+                    <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-white/25"></div>
+                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full border-2 border-white/25"></div>
+                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white/40"></div>
+                    <!-- Üst Ceza Sahası ve Altıpas -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 sm:w-64 h-16 border-x-2 border-b-2 border-white/25 rounded-b-lg"></div>
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 sm:w-32 h-7 border-x-2 border-b-2 border-white/25"></div>
+                    <!-- Alt Ceza Sahası ve Altıpas -->
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-48 sm:w-64 h-16 border-x-2 border-t-2 border-white/25 rounded-t-lg"></div>
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 sm:w-32 h-7 border-x-2 border-t-2 border-white/25"></div>
+                </div>
+            `;
 
             const renderRow = (items) => `
                 <div class="flex items-center justify-around gap-1.5 z-10">
@@ -1091,7 +1134,7 @@
                 </div>
             `;
 
-            board.innerHTML = renderRow(rows.FV) + renderRow(rows.OS) + renderRow(rows.DEF) + renderRow(rows.KL);
+            board.innerHTML = pitchLinesOverlay + renderRow(rows.FV) + renderRow(rows.OS) + renderRow(rows.DEF) + renderRow(rows.KL);
         }
 
         function swapPitchPositions(fromIdx, toIdx) {
@@ -1192,34 +1235,64 @@
             const club = getActiveClub();
             if (!club) return;
             selectedPitchIndex = slotIdx;
+            selectedPitchSlotPos = slotPos;
+            activeSwapPosFilter = slotPos;
             renderPitch();
+            renderSwapCandidatesList();
+        }
 
-            const currentPid = club.lineupIds[slotIdx];
+        function filterSwapPosition(posKey) {
+            const club = getActiveClub();
+            activeSwapPosFilter = posKey;
+            if (club && selectedPitchIndex !== null && posKey !== 'ALL') {
+                club.customSlotPositions = club.customSlotPositions || {};
+                club.customSlotPositions[selectedPitchIndex] = posKey;
+                selectedPitchSlotPos = posKey;
+                saveRoomState();
+                renderPitch();
+            }
+            renderSwapCandidatesList();
+        }
+
+        function renderSwapCandidatesList() {
+            const club = getActiveClub();
+            if (!club || selectedPitchIndex === null) return;
+
+            const slotPos = selectedPitchSlotPos || 'OS';
+            const currentPid = club.lineupIds[selectedPitchIndex];
             const currentPlayer = club.players.find(p => p.id === currentPid);
 
-            // Aynı mevkide oynayan yedek oyuncular + diğer oyuncular
-            const samePosSubs = club.players
-                .filter(p => !club.lineupIds.includes(p.id) && p.pos === slotPos)
-                .sort((a, b) => b.ovr - a.ovr);
+            document.querySelectorAll('.swap-pos-btn').forEach(btn => {
+                const isMatch = btn.dataset.posFilter === activeSwapPosFilter;
+                btn.classList.toggle('bg-gold-500', isMatch);
+                btn.classList.toggle('text-slate-950', isMatch);
+                btn.classList.toggle('bg-stadium-950', !isMatch);
+                btn.classList.toggle('text-slate-300', !isMatch);
+            });
 
-            const otherSubs = club.players
-                .filter(p => !club.lineupIds.includes(p.id) && p.pos !== slotPos)
-                .sort((a, b) => b.ovr - a.ovr);
+            let subs = club.players.filter(p => !club.lineupIds.includes(p.id));
+            if (activeSwapPosFilter !== 'ALL') {
+                subs = subs.filter(p => p.pos === activeSwapPosFilter);
+            }
+            subs.sort((a, b) => {
+                if (a.pos === slotPos && b.pos !== slotPos) return -1;
+                if (b.pos === slotPos && a.pos !== slotPos) return 1;
+                return b.ovr - a.ovr;
+            });
 
             const box = document.getElementById('swap-helper-box');
             const title = document.getElementById('swap-helper-title');
             const list = document.getElementById('swap-candidates-list');
 
-            title.textContent = `${currentPlayer ? currentPlayer.name : slotPos} (${slotPos}) Yerine Aynı Mevki Alternatifleri`;
+            title.textContent = `${currentPlayer ? currentPlayer.name : slotPos} (${slotPos}) • Mevki & Yedek Seçimi`;
             box.classList.remove('hidden');
 
-            const candidates = [...samePosSubs, ...otherSubs];
-            if (!candidates.length) {
-                list.innerHTML = `<div class="text-xs text-slate-400">Yedek kulübesinde uygun oyuncu kalmadı.</div>`;
+            if (!subs.length) {
+                list.innerHTML = `<div class="text-xs text-slate-400">Bu mevkide yedek oyuncu bulunmuyor. Üstteki seçenek çubuğundan başka mevki seçebilirsin.</div>`;
                 return;
             }
 
-            list.innerHTML = candidates.map(sub => {
+            list.innerHTML = subs.map(sub => {
                 const isExactPos = sub.pos === slotPos;
                 return `
                     <button type="button" onclick="executePitchSwap('${sub.id}')"
@@ -2138,6 +2211,10 @@
                         <div class="text-sm font-black text-gold-400 mt-0.5">${player.value} M€</div>
                     </div>
                 </div>
+                <button type="button" onclick="closePlayerDetailModal(); openCompareModal('${club.id}:${player.id}')"
+                    class="w-full rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 py-2.5 text-xs font-black text-indigo-300 transition">
+                    ⚖️ Bu Oyuncuyu Başka Futbolcuyla Karşılaştır
+                </button>
             `;
             document.getElementById('player-detail-modal').classList.remove('hidden');
         }
@@ -2146,39 +2223,86 @@
             document.getElementById('player-detail-modal').classList.add('hidden');
         }
 
-        // ==================== EŞ ZAMANLI GÜNCELLEME BİLDİRİMİ ====================
-        function openUpdateModal() {
-            document.getElementById('update-modal').classList.remove('hidden');
-        }
-
-        function closeUpdateModal() {
-            document.getElementById('update-modal').classList.add('hidden');
-        }
-
-        function broadcastAndSyncUpdate() {
+        // ==================== OYUNCU KARŞILAŞTIRMA SİSTEMİ ====================
+        function openCompareModal(preselectKey1 = null) {
             if (!gameState) return;
-            gameState.version = APP_VERSION;
-            saveRoomState();
-            closeUpdateModal();
-            refreshAllUI();
-            showToast(`Sürüm ${APP_VERSION} güncellemesi aktif odaya eş zamanlı uygulandı!`);
+            const s1 = document.getElementById('compare-player-1');
+            const s2 = document.getElementById('compare-player-2');
+            if (!s1 || !s2) return;
+
+            const allOptions = [];
+            const myClub = getActiveClub();
+            if (myClub) {
+                [...myClub.players].sort((a, b) => b.ovr - a.ovr).forEach(p => {
+                    allOptions.push({ key: `${myClub.id}:${p.id}`, label: `${p.name} (${p.pos} • ${p.ovr} OVR) - ${myClub.name}` });
+                });
+            }
+            Object.values(gameState.clubs).forEach(c => {
+                if (myClub && c.id === myClub.id) return;
+                [...c.players].sort((a, b) => b.ovr - a.ovr).forEach(p => {
+                    allOptions.push({ key: `${c.id}:${p.id}`, label: `${p.name} (${p.pos} • ${p.ovr} OVR) - ${c.name}` });
+                });
+            });
+
+            const html = allOptions.map(o => `<option value="${o.key}">${o.label}</option>`).join('');
+            s1.innerHTML = html;
+            s2.innerHTML = html;
+
+            if (preselectKey1) s1.value = preselectKey1;
+            if (allOptions.length > 1) {
+                s2.selectedIndex = s1.selectedIndex === 0 ? 1 : 0;
+            }
+
+            document.getElementById('compare-modal').classList.remove('hidden');
+            renderCompareResults();
         }
 
-        // ==================== AVRUPA KUPALARI & GENEL YENİLEME ====================
-        function renderEuropeanCups() {
-            const el = document.getElementById('euro-cups-container');
-            if (!el || !gameState) return;
-            const ucl = ['gs', 'fb'].map(id => gameState.clubs[id]).filter(Boolean);
-            const uel = ['bjk', 'ts', 'bsk'].map(id => gameState.clubs[id]).filter(Boolean);
-            el.innerHTML = `
-                <div class="p-4 rounded-2xl bg-stadium-950 border border-indigo-500/30 space-y-1.5">
-                    <div class="text-xs font-black text-indigo-400">UEFA Şampiyonlar Ligi Temsilcileri</div>
-                    <div class="text-xs text-slate-300">${ucl.map(c => `${c.name} (Güç: ${getTeamPower(c).toFixed(1)})`).join(' • ')}</div>
+        function closeCompareModal() {
+            document.getElementById('compare-modal').classList.add('hidden');
+        }
+
+        function renderCompareResults() {
+            if (!gameState) return;
+            const val1 = document.getElementById('compare-player-1')?.value || '';
+            const val2 = document.getElementById('compare-player-2')?.value || '';
+            const [cId1, pId1] = val1.split(':');
+            const [cId2, pId2] = val2.split(':');
+
+            const c1 = gameState.clubs[cId1], c2 = gameState.clubs[cId2];
+            const p1 = c1?.players.find(p => p.id === pId1);
+            const p2 = c2?.players.find(p => p.id === pId2);
+            const container = document.getElementById('compare-result-body');
+            if (!p1 || !p2 || !container) return;
+
+            const statRow = (label, v1, v2, higherBetter = true, suffix = '') => {
+                const win1 = higherBetter ? v1 > v2 : v1 < v2;
+                const win2 = higherBetter ? v2 > v1 : v2 < v1;
+                return `
+                    <div class="grid grid-cols-3 items-center rounded-xl bg-stadium-950 border border-slate-800 px-3 py-2 text-xs">
+                        <div class="font-black ${win1 ? 'text-emerald-400' : 'text-slate-300'}">${v1}${suffix} ${win1 ? '▲' : ''}</div>
+                        <div class="text-center text-[10px] font-black uppercase text-slate-400">${label}</div>
+                        <div class="text-right font-black ${win2 ? 'text-emerald-400' : 'text-slate-300'}">${win2 ? '▲ ' : ''}${v2}${suffix}</div>
+                    </div>
+                `;
+            };
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 gap-3 text-center pt-1">
+                    <div class="rounded-2xl bg-stadium-950 border border-gold-500/40 p-3">
+                        <div class="text-sm font-black text-white">${p1.name}</div>
+                        <div class="text-[11px] font-bold text-gold-400">${c1.name} • ${p1.pos}</div>
+                    </div>
+                    <div class="rounded-2xl bg-stadium-950 border border-indigo-500/40 p-3">
+                        <div class="text-sm font-black text-white">${p2.name}</div>
+                        <div class="text-[11px] font-bold text-indigo-300">${c2.name} • ${p2.pos}</div>
+                    </div>
                 </div>
-                <div class="p-4 rounded-2xl bg-stadium-950 border border-amber-500/30 space-y-1.5">
-                    <div class="text-xs font-black text-amber-400">UEFA Avrupa & Konferans Ligi Temsilcileri</div>
-                    <div class="text-xs text-slate-300">${uel.map(c => `${c.name} (Güç: ${getTeamPower(c).toFixed(1)})`).join(' • ')}</div>
-                </div>
+                ${statRow('Genel Reyting (OVR)', p1.ovr, p2.ovr, true)}
+                ${statRow('Potansiyel', p1.pot, p2.pot, true)}
+                ${statRow('Yaş', p1.age, p2.age, false)}
+                ${statRow('Piyasa Değeri', p1.value, p2.value, true, ' M€')}
+                ${statRow('Sezon Gol', p1.goals || 0, p2.goals || 0, true)}
+                ${statRow('Sezon Asist', p1.assists || 0, p2.assists || 0, true)}
             `;
         }
 
